@@ -25,3 +25,11 @@ encrypt:
   key: "b3rU!tOuGh@2025#xYz$%8^&kPnQlW#A1C2vN6L3$"
 server:
   port: 8071
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
