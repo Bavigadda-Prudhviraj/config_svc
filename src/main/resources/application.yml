@@ -1,30 +1,26 @@
 spring:
-    application:
-      name: "configserver"
-    rabbitmq:
-      host: "localhost"
-      port: 5672
-      username: "guest"
-      password: "guest"
-    profiles:
-      #active: "native"
-      active: git
-    cloud:
-      config:
-        server:
-          #native:
-            #search-locations: "classpath:/config"
-            #search-locations: "file:///D://Prudhviraj_Study//All Projects//local_configuration//save_money_bank_configurations"
-          git:
-            uri: "https://github.com/Bavigadda-Prudhviraj/save-money-bank-config.git"
-            default-label: main
-            timeout: 5
-            clone-on-start: true
-            force-pull: true
+  application:
+    name: "configserver"
+  rabbitmq:
+    host: "localhost"  # Change 'localhost' to 'rabbit' if running in Docker
+    port: 5672
+    username: "guest"
+    password: "guest"
+  profiles:
+    active: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: "https://github.com/Bavigadda-Prudhviraj/save-money-bank-config.git"
+          default-label: main
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+
 encrypt:
   key: "b3rU!tOuGh@2025#xYz$%8^&kPnQlW#A1C2vN6L3$"
-server:
-  port: 8071
+
 management:
   endpoints:
     web:
@@ -37,6 +33,8 @@ management:
       enabled: true
   endpoint:
     health:
-      show-details: always
       probes:
         enabled: true
+
+server:
+  port: 8071
