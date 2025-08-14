@@ -35,6 +35,19 @@ management:
     health:
       probes:
         enabled: true
-
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
 server:
   port: 8071
+
+logging:
+  level:
+    org:
+      prudhviraj:
+        cards_svc: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
