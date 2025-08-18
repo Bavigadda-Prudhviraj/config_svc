@@ -87,7 +87,7 @@
                 <version>3.4.5</version>
                 <configuration>
                     <to>
-                        <image>prudhvirajd852/configserver:v8</image>
+                        <image>prudhvirajd852/configserver:v9</image>
                     </to>
                 </configuration>
             </plugin>
